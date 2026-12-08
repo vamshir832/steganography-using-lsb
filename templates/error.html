@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Request Error | Secure Stego{% endblock %}
+{% block content %}
+<section class="error-card"><span class="eyebrow">REQUEST NOT COMPLETED</span><h1>Something needs <span>attention.</span></h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('index') }}">Return home</a></section>
+{% endblock %}

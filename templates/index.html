@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Secure Image Steganography | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow"><span class="pulse"></span> PRIVATE BY DESIGN · PNG ONLY</div>
+  <h1>Keep a message<br>in plain <span>sight.</span></h1>
+  <p class="hero-copy">Steganography conceals a message inside an ordinary image. Encode a note into a PNG, then recover it with this local, easy-to-use tool.</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="{{ url_for('encode_page') }}">Encode a message <span aria-hidden="true">→</span></a>
+    <a class="button button-secondary" href="{{ url_for('decode_page') }}">Decode an image</a>
+  </div>
+  <p class="privacy-note"><span aria-hidden="true">◆</span> Images are processed in memory and are not saved to disk.</p>
+</section>
+<section class="feature-grid" aria-label="How it works">
+  <article class="feature-card">
+    <span class="step">01 / ENCODE</span><h2>Choose a carrier</h2>
+    <p>Select a PNG and write your message. Add a password to encrypt it before hiding it in the image.</p>
+  </article>
+  <article class="feature-card">
+    <span class="step">02 / CONCEAL</span><h2>Hide in the pixels</h2>
+    <p>The least significant bits of RGB color channels carry the message. Changes are subtle and dimensions stay the same.</p>
+  </article>
+  <article class="feature-card">
+    <span class="step">03 / RECOVER</span><h2>Decode when ready</h2>
+    <p>Upload the resulting PNG to recover the message. Use the same password if the message was encrypted.</p>
+  </article>
+</section>
+<aside class="security-note"><strong>A note on security</strong><span>Steganography is concealment, not a guarantee of secrecy. Use password encryption for sensitive messages, and share the password through a separate secure channel.</span></aside>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hide and recover messages in PNG images with local, privacy-conscious steganography.">
+  <title>{% block title %}Secure Image Steganography{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span> Secure<span>Stego</span></a>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('encode_page') }}">Encode</a>
+        <a href="{{ url_for('decode_page') }}">Decode</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap page-content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Secure Image Steganography</span>
+      <span>Steganography hides a message; encryption helps protect it.</span>
+    </div>
+  </footer>
+</body>
+</html>

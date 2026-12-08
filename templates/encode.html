@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Encode a Message | Secure Stego{% endblock %}
+{% block content %}
+<section class="tool-layout">
+  <div class="tool-intro"><span class="eyebrow">01 / ENCODE</span><h1>Hide your <span>message.</span></h1><p>Choose a PNG carrier, enter a message, and optionally protect it with a password. Your original image remains unchanged.</p></div>
+  <form class="tool-card" action="{{ url_for('encode') }}" method="post" enctype="multipart/form-data" data-encode-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field-label" for="image">Carrier image <span>PNG · up to 8 MB</span></label>
+    <label class="upload-box" for="image">
+      <input id="image" name="image" type="file" accept="image/png,.png" required data-image-input>
+      <span class="upload-icon" aria-hidden="true">↑</span><strong>Choose a PNG image</strong><small>or drag and drop it here</small>
+    </label>
+    <img class="image-preview" alt="Selected image preview" data-image-preview hidden>
+    <label class="field-label" for="message">Secret message</label>
+    <textarea id="message" name="message" rows="5" maxlength="100000" placeholder="Write the message to hide..." data-message-input></textarea>
+    <div class="field-hint"><span>UTF-8 text is supported</span><span data-character-count>0 / 100,000</span></div>
+    <label class="field-label" for="password">Encryption password <span>Optional</span></label>
+    <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Use a strong, memorable password">
+    <p class="field-hint">A random salt and PBKDF2-derived key protect the message with Fernet encryption.</p>
+    <div class="notification" role="status" aria-live="polite" data-notification hidden></div>
+    <button class="button button-primary button-wide" type="submit" data-submit-button>Encode and download <span aria-hidden="true">→</span></button>
+    <p class="form-footnote">The encoded image downloads as a new PNG; your original is never overwritten.</p>
+  </form>
+</section>
+{% endblock %}
